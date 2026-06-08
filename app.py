@@ -45,3 +45,19 @@ if uploaded_file is not None:
     st.divider()
     st.subheader("📑 Data Preview")
     st.dataframe(df)
+
+    # Create a simple text report for download
+    report_text = f"""
+    DATA QUALITY AUDIT REPORT
+    =========================
+    Total Rows: {len(df)}
+    Missing Values: {missing_vals}
+    Duplicate Rows: {dupes}
+    """
+    
+    st.download_button(
+        label="📥 Download Audit Report",
+        data=report_text,
+        file_name="audit_report.txt",
+        mime="text/plain"
+    )
